@@ -11,7 +11,7 @@ Build only the requirements from sections 1–9. The root route becomes the defa
 - Fetch small cursor-based batches, avoid duplicates, and provide skeleton, empty, retry, and end-of-feed states.
 - Add a mobile-first code composer with an admin-managed platform directory and approved uploaded logos, full odds/stake/return/price/confidence/match/market/schedule details, notes and optional image, validation, and an exact public preview before publishing.
 - Calculate total return as stake × odds and net profit as return − stake; store activation/expiry timestamps consistently and show local time.
-- New posts enter the existing moderation flow before becoming purchasable.
+- New posts enter a moderator approval queue before becoming purchasable; add the queue and decision controls under the existing admin authorization.
 
 ### Profiles and community safety
 - Extend existing profiles and follow relationships; do not create another account system or trust client-supplied counts.
