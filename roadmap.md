@@ -1,6 +1,6 @@
 # Current work
-- [ ] Plan and build the Sporty Codes community betting-code marketplace and social feed upgrade; preserve current feeds, payments, VIP, auth, moderation and admin flows.
-- [ ] Revisit UfitPay only after the marketplace work; no UfitPay checkout or automatic credits are to be enabled meanwhile.
+- [ ] Plan and build marketplace requirements from sections 1–9 only; the user declined the truncated admin section and any later sections.
+- [ ] Keep UfitPay paused; no checkout or automatic credits are to be enabled meanwhile.
 - [x] Build VIP purchase management with live expiry, renewal, and secure cancellation.
 - [x] Improve Shorts playback, full-screen feed, and fresh/older content mixing.
 - [x] Reels: unwatched posts return on later visits; smarter ranking.
