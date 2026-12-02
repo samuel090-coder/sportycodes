@@ -1,5 +1,9 @@
 # Current work
-- [ ] Plan and build marketplace requirements from sections 1–9 only; the user declined the truncated admin section and any later sections.
+- [ ] Additive marketplace schema, approved platform directory, protected code versions, RLS, and role-checked moderation.
+- [ ] Secure atomic wallet purchase, 80/20 ledger, idempotency, purchase history, and earnings reporting.
+- [ ] Build the paginated For You/Following home feed, public preview cards, and community code composer.
+- [ ] Extend profiles with follow/reputation/appeals, publisher management, comments, reports, and private notifications.
+- [ ] Verify protected-content access, accounting, moderation, feed isolation, and existing Sure Odds/VIP/Shorts/admin flows.
 - [ ] Keep UfitPay paused; no checkout or automatic credits are to be enabled meanwhile.
 - [x] Build VIP purchase management with live expiry, renewal, and secure cancellation.
 - [x] Improve Shorts playback, full-screen feed, and fresh/older content mixing.

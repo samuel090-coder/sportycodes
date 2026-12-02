@@ -336,6 +336,40 @@ export type Database = {
           },
         ]
       }
+      betting_platforms: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          display_name: string
+          id: string
+          is_active: boolean
+          logo_path: string | null
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          display_name: string
+          id?: string
+          is_active?: boolean
+          logo_path?: string | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          display_name?: string
+          id?: string
+          is_active?: boolean
+          logo_path?: string | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       betting_pools: {
         Row: {
           closes_at: string
@@ -439,6 +473,673 @@ export type Database = {
           segment_value?: number
         }
         Relationships: []
+      }
+      community_code_comments: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          parent_id: string | null
+          post_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          parent_id?: string | null
+          post_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          parent_id?: string | null
+          post_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_code_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_code_ledger: {
+        Row: {
+          amount: number
+          created_at: string
+          entry_type: string
+          id: string
+          post_id: string
+          publisher_id: string
+          purchase_id: string
+          reference: string
+          reversed_at: string | null
+          settled_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          entry_type: string
+          id?: string
+          post_id: string
+          publisher_id: string
+          purchase_id: string
+          reference: string
+          reversed_at?: string | null
+          settled_at?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          entry_type?: string
+          id?: string
+          post_id?: string
+          publisher_id?: string
+          purchase_id?: string
+          reference?: string
+          reversed_at?: string | null
+          settled_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_code_ledger_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_ledger_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_ledger_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_ledger_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_code_posts: {
+        Row: {
+          activation_at: string
+          analysis: string | null
+          caption: string | null
+          confidence_estimate: number
+          created_at: string
+          current_version: number
+          expires_at: string
+          id: string
+          match_count: number
+          platform_id: string
+          potential_return: number
+          publisher_id: string
+          request_id: string
+          settled_at: string | null
+          settled_by: string | null
+          settlement_result: string | null
+          stake_amount: number
+          status: string
+          supporting_image_path: string | null
+          title: string
+          total_odds: number
+          unlock_price: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activation_at: string
+          analysis?: string | null
+          caption?: string | null
+          confidence_estimate: number
+          created_at?: string
+          current_version?: number
+          expires_at: string
+          id?: string
+          match_count?: number
+          platform_id: string
+          potential_return: number
+          publisher_id: string
+          request_id: string
+          settled_at?: string | null
+          settled_by?: string | null
+          settlement_result?: string | null
+          stake_amount: number
+          status?: string
+          supporting_image_path?: string | null
+          title: string
+          total_odds: number
+          unlock_price: number
+          updated_at?: string
+        }
+        Update: {
+          activation_at?: string
+          analysis?: string | null
+          caption?: string | null
+          confidence_estimate?: number
+          created_at?: string
+          current_version?: number
+          expires_at?: string
+          id?: string
+          match_count?: number
+          platform_id?: string
+          potential_return?: number
+          publisher_id?: string
+          request_id?: string
+          settled_at?: string | null
+          settled_by?: string | null
+          settlement_result?: string | null
+          stake_amount?: number
+          status?: string
+          supporting_image_path?: string | null
+          title?: string
+          total_odds?: number
+          unlock_price?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_code_posts_platform_id_fkey"
+            columns: ["platform_id"]
+            isOneToOne: false
+            referencedRelation: "betting_platforms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_posts_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_posts_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_code_purchases: {
+        Row: {
+          amount_paid: number
+          buyer_id: string
+          created_at: string
+          currency: string
+          id: string
+          payment_reference: string
+          platform_commission: number
+          post_id: string
+          publisher_earnings: number
+          publisher_id: string
+          refunded_at: string | null
+          request_id: string
+          reversed_at: string | null
+          status: string
+          version_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paid: number
+          buyer_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          payment_reference: string
+          platform_commission: number
+          post_id: string
+          publisher_earnings: number
+          publisher_id: string
+          refunded_at?: string | null
+          request_id: string
+          reversed_at?: string | null
+          status?: string
+          version_number: number
+        }
+        Update: {
+          amount_paid?: number
+          buyer_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          payment_reference?: string
+          platform_commission?: number
+          post_id?: string
+          publisher_earnings?: number
+          publisher_id?: string
+          refunded_at?: string | null
+          request_id?: string
+          reversed_at?: string | null
+          status?: string
+          version_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_code_purchases_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_purchases_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_purchases_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_purchases_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_purchases_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_code_reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          id: string
+          post_id: string
+          reason: string
+          reporter_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          post_id: string
+          reason: string
+          reporter_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          post_id?: string
+          reason?: string
+          reporter_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_code_reports_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_code_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_code_versions: {
+        Row: {
+          booking_code: string
+          change_reason: string | null
+          created_at: string
+          created_by: string
+          id: string
+          match_details: NonNullable<Json>
+          post_id: string
+          public_snapshot: NonNullable<Json>
+          reviewed_at: string | null
+          reviewed_by: string | null
+          selections: NonNullable<Json>
+          status: string
+          version_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          booking_code: string
+          change_reason?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          match_details?: NonNullable<Json>
+          post_id: string
+          public_snapshot?: NonNullable<Json>
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selections: NonNullable<Json>
+          status?: string
+          version_number: number
+        }
+        Update: {
+          booking_code?: string
+          change_reason?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          match_details?: NonNullable<Json>
+          post_id?: string
+          public_snapshot?: NonNullable<Json>
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          selections?: NonNullable<Json>
+          status?: string
+          version_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_code_versions_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_moderation_history: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          post_id: string | null
+          publisher_id: string
+          reason: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          post_id?: string | null
+          publisher_id: string
+          reason?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          post_id?: string | null
+          publisher_id?: string
+          reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_moderation_history_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_code_posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_moderation_history_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_moderation_history_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_publisher_restrictions: {
+        Row: {
+          created_at: string
+          id: string
+          publisher_id: string
+          reason: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          untrust_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          publisher_id: string
+          reason: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          untrust_count?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          publisher_id?: string
+          reason?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          untrust_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_publisher_restrictions_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_publisher_restrictions_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_reputation_votes: {
+        Row: {
+          created_at: string
+          id: string
+          publisher_id: string
+          updated_at: string
+          vote_type: string
+          voter_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          publisher_id: string
+          updated_at?: string
+          vote_type: string
+          voter_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          publisher_id?: string
+          updated_at?: string
+          vote_type?: string
+          voter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_reputation_votes_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_reputation_votes_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_reputation_votes_voter_id_fkey"
+            columns: ["voter_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_reputation_votes_voter_id_fkey"
+            columns: ["voter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_restriction_appeals: {
+        Row: {
+          appeal_text: string
+          created_at: string
+          id: string
+          publisher_id: string
+          restriction_id: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          appeal_text: string
+          created_at?: string
+          id?: string
+          publisher_id: string
+          restriction_id: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Update: {
+          appeal_text?: string
+          created_at?: string
+          id?: string
+          publisher_id?: string
+          restriction_id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_restriction_appeals_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_restriction_appeals_publisher_id_fkey"
+            columns: ["publisher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_restriction_appeals_restriction_id_fkey"
+            columns: ["restriction_id"]
+            isOneToOne: false
+            referencedRelation: "community_publisher_restrictions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       daily_challenges: {
         Row: {
@@ -997,6 +1698,7 @@ export type Database = {
           id: string
           item_id: string | null
           item_type: string | null
+          payment_reference: string | null
           screenshot_url: string | null
           status: string
           sure_odd_id: string
@@ -1010,6 +1712,7 @@ export type Database = {
           id?: string
           item_id?: string | null
           item_type?: string | null
+          payment_reference?: string | null
           screenshot_url?: string | null
           status?: string
           sure_odd_id: string
@@ -1022,6 +1725,7 @@ export type Database = {
           id?: string
           item_id?: string | null
           item_type?: string | null
+          payment_reference?: string | null
           screenshot_url?: string | null
           status?: string
           sure_odd_id?: string
@@ -2452,6 +3156,14 @@ export type Database = {
         }
         Returns: Json
       }
+      create_community_code: {
+        Args: { _payload: Json; _request_id?: string; _submit?: boolean }
+        Returns: Json
+      }
+      create_community_code_comment: {
+        Args: { _content: string; _parent_id?: string; _post_id: string }
+        Returns: string
+      }
       create_notification: {
         Args: {
           _body?: string
@@ -2475,6 +3187,24 @@ export type Database = {
       generate_room_invite_code: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      get_community_code_content: { Args: { _post_id: string }; Returns: Json }
+      get_community_feed: {
+        Args: {
+          _cursor_at?: string
+          _cursor_id?: string
+          _limit?: number
+          _mode?: string
+        }
+        Returns: Json[]
+      }
+      get_community_profile_summary: {
+        Args: { _publisher_id: string }
+        Returns: Json
+      }
+      get_community_publisher_dashboard: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       get_user_phone: { Args: { _user_id: string }; Returns: string }
       has_role: {
@@ -2508,14 +3238,55 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      moderate_community_code: {
+        Args: {
+          _decision: string
+          _post_id: string
+          _reason?: string
+          _settlement_result?: string
+        }
+        Returns: Json
+      }
+      purchase_community_code: {
+        Args: { _post_id: string; _request_id: string }
+        Returns: Json
+      }
       purchase_vip_with_wallet: {
         Args: { _expected_price: number; _request_id: string }
+        Returns: Json
+      }
+      report_community_code: {
+        Args: { _details?: string; _post_id: string; _reason: string }
+        Returns: string
+      }
+      review_community_code_report: {
+        Args: { _decision: string; _report_id: string }
+        Returns: Json
+      }
+      review_community_restriction_appeal: {
+        Args: { _appeal_id: string; _decision: string; _review_note?: string }
+        Returns: Json
+      }
+      submit_community_restriction_appeal: {
+        Args: { _appeal_text: string }
+        Returns: string
+      }
+      toggle_community_follow: {
+        Args: { _publisher_id: string }
+        Returns: Json
+      }
+      update_community_code: {
+        Args: { _change_reason?: string; _payload: Json; _post_id: string }
         Returns: Json
       }
       update_user_streak: { Args: { _user_id: string }; Returns: Json }
       vip_renewal_reminders: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      vote_community_publisher: {
+        Args: { _publisher_id: string; _vote_type: string }
+        Returns: Json
       }
     }
     Enums: {
