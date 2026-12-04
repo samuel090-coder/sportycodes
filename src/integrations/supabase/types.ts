@@ -3198,6 +3198,14 @@ export type Database = {
         }
         Returns: Json[]
       }
+      get_community_moderation_detail: {
+        Args: { _post_id: string }
+        Returns: Json
+      }
+      get_community_moderation_queue: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_community_profile_summary: {
         Args: { _publisher_id: string }
         Returns: Json
@@ -3267,6 +3275,7 @@ export type Database = {
         Args: { _appeal_id: string; _decision: string; _review_note?: string }
         Returns: Json
       }
+      submit_community_code: { Args: { _post_id: string }; Returns: Json }
       submit_community_restriction_appeal: {
         Args: { _appeal_text: string }
         Returns: string
