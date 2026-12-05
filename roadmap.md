@@ -1,5 +1,5 @@
 # Current work
-- [ ] Resolve public follower/liker/poll-voter identity visibility based on the user's answer; preserve the chosen social experience.
+- [ ] Restrict follower, liker, and poll-voter records to signed-in members while preserving their existing lists and counts.
 - [ ] Additive marketplace schema, approved platform directory, protected code versions, RLS, and role-checked moderation.
 - [ ] Secure atomic wallet purchase, 80/20 ledger, idempotency, purchase history, and earnings reporting.
 - [ ] Build the paginated For You/Following home feed, public preview cards, and community code composer.

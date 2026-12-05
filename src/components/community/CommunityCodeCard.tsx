@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -283,21 +283,24 @@ export function CommunityCodeCard({ post }: CommunityCodeCardProps) {
   return (
     <Card id={`code-${post.id}`} className="overflow-hidden rounded-lg border-border/80 bg-card shadow-card">
       <div className="flex items-center gap-3 border-b border-border/70 p-4">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           aria-label={`View ${post.publisher.display_name} profile`}
+          title={`View ${post.publisher.display_name} profile`}
           onClick={() => post.publisher.id && navigate(publisherRoute)}
-          className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-12 w-12 shrink-0 rounded-full p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Avatar className="h-12 w-12">
             <AvatarImage src={post.publisher.avatar_url || ""} />
             <AvatarFallback>{initials(post.publisher.display_name)}</AvatarFallback>
           </Avatar>
-        </button>
+        </Button>
         <div className="min-w-0 flex-1">
-          <button type="button" onClick={() => post.publisher.id && navigate(publisherRoute)} className="max-w-full truncate text-left font-bold text-foreground hover:text-primary">
+          <Button type="button" variant="link" size="sm" onClick={() => post.publisher.id && navigate(publisherRoute)} className="h-auto max-w-full justify-start truncate p-0 text-left font-bold text-foreground hover:text-primary">
             {post.publisher.display_name}
-          </button>
+          </Button>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
             <span>{post.source_type === "admin" ? "Official pick" : `@${post.publisher.username || "tipster"}`}</span>
             <span aria-hidden="true">·</span>
@@ -385,7 +388,7 @@ export function CommunityCodeCard({ post }: CommunityCodeCardProps) {
         {isCommunityPost ? (
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
             <div className="flex flex-wrap items-center gap-2">
-              <Button size="sm" variant={vote === "trust" ? "default" : "ghost"} disabled={voteBusy} onClick={() => void castVote("trust")} className="gap-1.5 text-emerald-500">
+              <Button size="sm" variant={vote === "trust" ? "default" : "ghost"} disabled={voteBusy} onClick={() => void castVote("trust")} className="gap-1.5 text-bet-success">
                 <HeartHandshake className="h-4 w-4" /> {trustCount.toLocaleString()} Trust
               </Button>
               <Button size="sm" variant={vote === "untrust" ? "destructive" : "ghost"} disabled={voteBusy} onClick={() => void castVote("untrust")} className="gap-1.5">
@@ -463,7 +466,7 @@ export function CommunityCodeCard({ post }: CommunityCodeCardProps) {
   );
 }
 
-function Metric({ label, value, icon, emphasis = false }: { label: string; value: string; icon: React.ReactNode; emphasis?: boolean }) {
+function Metric({ label, value, icon, emphasis = false }: { label: string; value: string; icon: ReactNode; emphasis?: boolean }) {
   return (
     <div className="flex min-h-20 items-center gap-2 border-b border-r border-border p-3 last:border-r-0 sm:min-h-24">
       <span className={emphasis ? "shrink-0 text-primary" : "shrink-0 text-muted-foreground"}>{icon}</span>
