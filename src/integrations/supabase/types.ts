@@ -3198,6 +3198,15 @@ export type Database = {
         }
         Returns: Json[]
       }
+      get_community_feed_page: {
+        Args: {
+          _cursor_at?: string
+          _cursor_id?: string
+          _limit?: number
+          _mode?: string
+        }
+        Returns: Json[]
+      }
       get_community_moderation_detail: {
         Args: { _post_id: string }
         Returns: Json
