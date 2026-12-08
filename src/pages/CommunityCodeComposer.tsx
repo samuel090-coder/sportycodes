@@ -223,7 +223,7 @@ const CommunityCodeComposer = () => {
           _change_reason: changeReason.trim() || null,
         });
         if (error) throw error;
-        const result = data as { status?: string } | null;
+        const result = data as { status?: string; requires_review?: boolean } | null;
         if (submitForReview && ["draft", "rejected"].includes(currentStatus)) {
           const { error: submitError } = await supabase.rpc("submit_community_code", { _post_id: editId });
           if (submitError) throw submitError;

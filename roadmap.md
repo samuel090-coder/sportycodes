@@ -1,5 +1,6 @@
 # Current work
 - [ ] Restrict follower, liker, and poll-voter records to signed-in members while preserving their existing lists and counts.
+- [ ] Apply the user's chosen privacy level to pool-entry identities without losing pool totals or personal entries.
 - [ ] Additive marketplace schema, approved platform directory, protected code versions, RLS, and role-checked moderation.
 - [ ] Secure atomic wallet purchase, 80/20 ledger, idempotency, purchase history, and earnings reporting.
 - [ ] Build the paginated For You/Following home feed, public preview cards, and community code composer.

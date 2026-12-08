@@ -251,7 +251,7 @@ function StatCard({ label, value, icon, onClick }: { label: string; value: strin
 
 function StatusBadge({ status }: { status: string }) {
   const variant = status === "published" ? "default" : status === "rejected" || status === "suspended" ? "destructive" : "outline";
-  return <Badge variant={variant} className="capitalize">{status.replaceAll("_", " ")}</Badge>;
+  return <Badge variant={variant} className="capitalize">{status.replace(/_/g, " ")}</Badge>;
 }
 
 function EmptyState({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {

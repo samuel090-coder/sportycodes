@@ -79,6 +79,7 @@ export function CommunityCodeCard({ post }: CommunityCodeCardProps) {
   const [reportBusy, setReportBusy] = useState(false);
 
   const isCommunityPost = post.source_type === "community";
+  const isClosed = ["expired", "settled", "archived", "rejected", "suspended"].includes(post.status);
   const potentialProfit = useMemo(
     () => calculatePotentialProfit(Number(post.stake_amount || 0), Number(post.total_odds || 0)),
     [post.stake_amount, post.total_odds],
@@ -190,6 +191,10 @@ export function CommunityCodeCard({ post }: CommunityCodeCardProps) {
   };
 
   const unlockCode = async () => {
+    if (isCommunityPost && isClosed) {
+      toast.info("This code is no longer available for new purchases");
+      return;
+    }
     if (!isCommunityPost) {
       navigate("/sure-odds");
       return;
@@ -377,9 +382,9 @@ export function CommunityCodeCard({ post }: CommunityCodeCardProps) {
               <p className="font-bold text-foreground">Betting selections are locked</p>
               <p className="mt-1 text-sm text-muted-foreground">Unlock to see the matches, markets, picks, and booking code.</p>
             </div>
-            <Button onClick={unlockCode} disabled={unlocking} className="w-full shrink-0 gap-2 sm:w-auto">
+            <Button onClick={unlockCode} disabled={unlocking || isClosed} className="w-full shrink-0 gap-2 sm:w-auto">
               {unlocking ? <Clock3 className="h-4 w-4 animate-pulse" /> : <LockKeyhole className="h-4 w-4" />}
-              {post.source_type === "admin" ? "Open Official Odds" : `${unlocking ? "Unlocking…" : `Unlock for ${money(post.unlock_price)}`}`}
+              {post.source_type === "admin" ? "Open Official Odds" : isClosed ? "Code Closed" : unlocking ? "Unlocking…" : `Unlock for ${money(post.unlock_price)}`}
               <ChevronRight className="h-4 w-4" />
             </Button>
           </section>
