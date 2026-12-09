@@ -9,6 +9,10 @@ import InstallGate from "./components/InstallGate";
 import InstallPrompt from "./components/InstallPrompt";
 import { MaintenanceGate } from "./components/MaintenanceGate";
 import SureOdds from "./pages/SureOdds";
+import CommunityFeed from "./pages/CommunityFeed";
+import CommunityCodeComposer from "./pages/CommunityCodeComposer";
+import CommunityPublisher from "./pages/CommunityPublisher";
+import CommunityProfile from "./pages/CommunityProfile";
 import Payment from "./pages/Payment";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
@@ -60,6 +64,7 @@ import SupportChatWidget from "./components/SupportChatWidget";
 import ApkDownloadBanner from "./components/ApkDownloadBanner";
 import ResetPassword from "./pages/ResetPassword";
 import { SupportInboxSection } from "./components/admin/SupportInboxSection";
+import { CommunityModerationSection } from "./components/admin/CommunityModerationSection";
 import { UsageSection } from "./components/admin/UsageSection";
 import PresenceTracker from "./components/PresenceTracker";
 const queryClient = new QueryClient();
@@ -99,7 +104,12 @@ const App = () => {
             <InstallPrompt />
             <InstallGate>
               <Routes>
-                <Route path="/" element={<SureOdds />} />
+                <Route path="/" element={<CommunityFeed />} />
+                <Route path="/sure-odds" element={<SureOdds />} />
+                <Route path="/community/create" element={<CommunityCodeComposer />} />
+                <Route path="/community/purchases" element={<CommunityPublisher />} />
+                <Route path="/publisher" element={<CommunityPublisher />} />
+                <Route path="/tipster/:userId" element={<CommunityProfile />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/payment" element={<Payment />} />
                 <Route path="/auth" element={<Auth />} />
@@ -145,6 +155,7 @@ const App = () => {
                   <Route path="leaderboard-prizes" element={<LeaderboardPrizesSection />} />
                   <Route path="adverts" element={<AdminAdvertsSection />} />
                   <Route path="support" element={<SupportInboxSection />} />
+                  <Route path="community" element={<CommunityModerationSection />} />
                 </Route>
                 <Route path="/install" element={<Install />} />
                 <Route path="*" element={<NotFound />} />

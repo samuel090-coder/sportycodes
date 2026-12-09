@@ -22,6 +22,7 @@ const CommunityFeed = () => {
   const [loadError, setLoadError] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const busyRef = useRef(false);
+  const requestRef = useRef(0);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id || null));
@@ -30,7 +31,9 @@ const CommunityFeed = () => {
   }, []);
 
   const loadPage = useCallback(async (reset = false) => {
-    if (busyRef.current || (!reset && !hasMore)) return;
+    if ((!reset && busyRef.current) || (!reset && !hasMore)) return;
+    const requestId = requestRef.current + 1;
+    requestRef.current = requestId;
     busyRef.current = true;
     if (reset) {
       setIsLoading(true);
@@ -47,6 +50,8 @@ const CommunityFeed = () => {
       _cursor_id: reset ? null : lastItem?.id || null,
       _limit: PAGE_SIZE,
     });
+
+    if (requestId !== requestRef.current) return;
 
     if (error) {
       setLoadError(true);

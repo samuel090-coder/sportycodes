@@ -47,6 +47,7 @@ const menuItems = [
     icon: FileText,
     items: [
       { title: "Sure Odds", path: "/admin/sure-odds", icon: FileText },
+      { title: "Community Codes", path: "/admin/community", icon: Users },
       { title: "Win Reviews", path: "/admin/win-reviews", icon: Award },
     ],
   },

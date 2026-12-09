@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import BottomNav from "@/components/BottomNav";
@@ -69,7 +69,7 @@ const money = (value: number | string | null | undefined) => `₦${Number(value 
 const CommunityPublisher = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = searchParams.get("view") === "purchases" ? "purchases" : "codes";
+  const initialTab = window.location.pathname === "/community/purchases" || searchParams.get("view") === "purchases" ? "purchases" : "codes";
   const [tab, setTab] = useState<"codes" | "sales" | "purchases">(initialTab);
   const [userId, setUserId] = useState<string | null>(null);
   const [data, setData] = useState<PublisherData>(emptyData);
@@ -244,7 +244,7 @@ const CommunityPublisher = () => {
   );
 };
 
-function StatCard({ label, value, icon, onClick }: { label: string; value: string; icon: React.ReactNode; onClick?: () => void }) {
+function StatCard({ label, value, icon, onClick }: { label: string; value: string; icon: ReactNode; onClick?: () => void }) {
   const content = <><span className="text-primary">{icon}</span><div className="min-w-0"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 truncate text-base font-black text-foreground">{value}</p></div></>;
   return onClick ? <Button variant="outline" onClick={onClick} className="h-auto justify-start gap-3 rounded-lg p-3 text-left">{content}</Button> : <Card className="flex min-w-0 items-center gap-3 rounded-lg border-border p-3">{content}</Card>;
 }
@@ -254,7 +254,7 @@ function StatusBadge({ status }: { status: string }) {
   return <Badge variant={variant} className="capitalize">{status.replace(/_/g, " ")}</Badge>;
 }
 
-function EmptyState({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
+function EmptyState({ title, text, action }: { title: string; text: string; action?: ReactNode }) {
   return <Card className="rounded-lg border-border p-8 text-center"><Clock3 className="mx-auto h-9 w-9 text-muted-foreground" /><h2 className="mt-3 font-bold">{title}</h2><p className="mt-1 text-sm text-muted-foreground">{text}</p>{action ? <div className="mt-4 flex justify-center">{action}</div> : null}</Card>;
 }
 

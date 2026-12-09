@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import BottomNav from "@/components/BottomNav";
@@ -187,7 +187,7 @@ const CommunityProfile = () => {
   );
 };
 
-function ProfileStat({ label, value, icon }: { label: string; value: number; icon: React.ReactNode }) {
+function ProfileStat({ label, value, icon }: { label: string; value: number; icon: ReactNode }) {
   return <div className="flex items-center gap-2 rounded-md border border-border bg-secondary/50 p-2"><span className="text-muted-foreground">{icon}</span><div><p className="text-xs text-muted-foreground">{label}</p><p className="font-bold">{Number(value || 0).toLocaleString()}</p></div></div>;
 }
 

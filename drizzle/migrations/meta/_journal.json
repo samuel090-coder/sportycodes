@@ -85,6 +85,13 @@
       "when": 1796593869332,
       "tag": "0011_community_code_feed_cursor_metadata",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796832226982,
+      "tag": "0012_signed_in_social_and_pool_visibility",
+      "breakpoints": true
     }
   ]
 }
